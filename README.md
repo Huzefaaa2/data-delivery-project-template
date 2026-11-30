@@ -1,5 +1,7 @@
 # Data delivery project template
 
+[Download the GitHub Projects field guide for data teams (PDF)](./docs/GitHub_Projects_Field_Guide_for_Data_Teams.pdf?raw=true)
+
 A sales manager needs yesterday’s net sales by store for an 08:00 UTC call. This template shows a data analyst and a data engineer turning that request into a measurable objective, a source contract, a tested report and a supported service.
 
 [Open the GitHub Project](https://github.com/users/Huzefaaa2/projects/3) · [Open the roadmap](https://github.com/users/Huzefaaa2/projects/3/views/4) · [Read the team playbook](docs/project-playbook.md) · [Read the solution design](docs/daily-sales-design.md)
