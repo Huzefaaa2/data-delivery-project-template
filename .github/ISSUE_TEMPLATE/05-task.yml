@@ -1,0 +1,29 @@
+name: "Task"
+description: "Capture a task for a data product."
+title: "Task | "
+body:
+  - type: textarea
+    id: brief
+    attributes:
+      label: "Work brief"
+      description: "Parent story; owner; exact change; sample inputs; expected output; test command or evidence link."
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: "Accountable role or owner"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria and evidence"
+      placeholder: "Given a sample input, what observable result will the reviewer accept?"
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: "Parent, dependencies and documentation"
+      description: "Link the objective, parent work item, Wiki or design page, and any prerequisite."

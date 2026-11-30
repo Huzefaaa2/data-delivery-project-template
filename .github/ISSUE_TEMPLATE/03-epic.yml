@@ -1,0 +1,29 @@
+name: "Epic"
+description: "Capture a epic for a data product."
+title: "Epic | "
+body:
+  - type: textarea
+    id: brief
+    attributes:
+      label: "Work brief"
+      description: "Parent objective; capability or lifecycle outcome; child stories; dependencies; exit criteria."
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: "Accountable role or owner"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria and evidence"
+      placeholder: "Given a sample input, what observable result will the reviewer accept?"
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: "Parent, dependencies and documentation"
+      description: "Link the objective, parent work item, Wiki or design page, and any prerequisite."
