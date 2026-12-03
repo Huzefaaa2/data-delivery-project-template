@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="545" viewBox="0 0 1100 545" role="img" aria-labelledby="title"><title id="title">Illustrated report preview for the normal sample day</title>
+<rect x="0" y="0" width="1100" height="545" rx="0" fill="#f2f5f4" stroke="#f2f5f4"/>
+<rect x="0" y="0" width="1100" height="88" rx="0" fill="#103c49" stroke="#103c49"/>
+<text x="27" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="650" fill="white">Daily net sales</text>
+<text x="28" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#cfebe7">Morning sales call   /   Store comparison</text>
+<rect x="24" y="111" width="186" height="397" rx="12" fill="white" stroke="#cedeDC"/>
+<text x="41" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" fill="#18364a">Review day</text>
+<text x="41" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#18364a">2026-11-23</text>
+<text x="41" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" fill="#18364a">Store</text>
+<text x="41" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#18364a">All stores</text>
+<rect x="229.0" y="111" width="272.0" height="92" rx="9" fill="white" stroke="#cededc"/>
+<text x="245.0" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#43656c">Gross sales</text>
+<text x="245.0" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="650" fill="#18364a">100.00</text>
+<rect x="511.0" y="111" width="272.0" height="92" rx="9" fill="white" stroke="#cededc"/>
+<text x="527.0" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#43656c">Refunds</text>
+<text x="527.0" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="650" fill="#18364a">25.00</text>
+<rect x="793.0" y="111" width="272.0" height="92" rx="9" fill="white" stroke="#cededc"/>
+<text x="809.0" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#43656c">Net sales</text>
+<text x="809.0" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="650" fill="#18364a">75.00</text>
+<rect x="229" y="220" width="835" height="167" rx="9" fill="white" stroke="#cededc"/>
+<text x="247" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#18364a">Store comparison</text>
+<rect x="238" y="262" width="815" height="30" rx="0" fill="#e4efec" stroke="#e4efec"/>
+<text x="247" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650" fill="#18364a">Store</text>
+<text x="465" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650" fill="#18364a">Gross sales</text>
+<text x="628" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650" fill="#18364a">Refunds</text>
+<text x="772" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650" fill="#18364a">Net sales</text>
+<text x="933" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650" fill="#18364a">Events</text>
+<text x="247" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">A · North store</text>
+<text x="465" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">100.00</text>
+<text x="628" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">20.00</text>
+<text x="772" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">80.00</text>
+<text x="933" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">2</text>
+<text x="247" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">B · South store</text>
+<text x="465" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">0.00</text>
+<text x="628" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">5.00</text>
+<text x="772" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">−5.00</text>
+<text x="933" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#18364a">1</text>
+<rect x="229" y="404" width="835" height="104" rx="9" fill="#e6f2ed" stroke="#cadfd7"/>
+<text x="247" y="437" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" fill="#146952">Publication record   ·   Fresh</text>
+<text x="247" y="477" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#18364a">Review day  2026-11-23      Snapshot  2026-11-23      Last complete load  2026-11-24 07:37 UTC</text>
+<text x="26" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#486970">Illustrated layout  •  Fictional data from the checked-in SQL fixture</text>
+</svg>

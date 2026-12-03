@@ -1,0 +1,18 @@
+// Run each EVALUATE block separately in Power BI Desktop DAX query view.
+// Expected: A 100 / 20 / 80 / 2, B 0 / 5 / -5 / 1.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Store'[Store ID],
+    TREATAS({"2026-11-23"}, 'Batch'[Review day]),
+    "Gross", [Gross sales], "Refund", [Refunds], "Net", [Net sales], "Events", [Posted events]
+)
+ORDER BY 'Store'[Store ID]
+
+// Trace the missing and stale scenarios alongside the two complete trading days.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Batch'[Review day],
+    "Status", [Refresh status], "Snapshot", [Snapshot date],
+    "Last load UTC", [Last complete load UTC], "Net", [Net sales]
+)
+ORDER BY 'Batch'[Review day]

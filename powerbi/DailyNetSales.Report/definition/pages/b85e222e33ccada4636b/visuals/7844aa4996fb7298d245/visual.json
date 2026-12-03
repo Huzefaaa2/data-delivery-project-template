@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "7844aa4996fb7298d245",
+  "position": {
+    "x": 572,
+    "y": 94,
+    "z": 4,
+    "height": 103,
+    "width": 309,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Refunds"
+                }
+              },
+              "queryRef": "Sales.Refunds",
+              "nativeQueryRef": "Refunds"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

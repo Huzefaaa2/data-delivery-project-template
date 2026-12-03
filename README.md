@@ -8,6 +8,8 @@ A sales manager needs yesterday’s net sales by store for an 08:00 UTC call. Th
 
 [Explore the SQL walkthrough](sql/README.md) to trace a corrected refund into daily net sales and compare the result with Finance totals. Each SQL folder has its own guide.
 
+[Open the **Daily Net Sales Power BI example**](powerbi/README.md) to refresh the editable report with fictional CSVs, then [check the expected results](powerbi/tests/README.md).
+
 ## Follow one delivery thread
 
 | Work item | What to look for |

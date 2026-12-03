@@ -1,0 +1,5 @@
+# Power BI Desktop stores imported data and per-user settings locally.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+*.pbix

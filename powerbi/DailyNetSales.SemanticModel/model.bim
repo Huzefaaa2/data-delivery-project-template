@@ -1,0 +1,238 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Batch",
+        "columns": [
+          {
+            "name": "Review day",
+            "dataType": "string",
+            "sourceColumn": "review_day",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Published day",
+            "dataType": "string",
+            "sourceColumn": "published_day",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Published UTC",
+            "dataType": "string",
+            "sourceColumn": "published_utc",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Batch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Folder = Text.TrimEnd(Text.Trim(DemoDataFolder), {\"/\", \"\\\"}),",
+                "    Source = if Folder = \"\" then #table({\"review_day\", \"published_day\", \"published_utc\", \"state\"}, {}) else",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(Folder & \"/batches.csv\"),",
+                "            [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"review_day\", type text}, {\"published_day\", type text}, {\"published_utc\", type text}, {\"state\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Selected review day",
+            "expression": "MAX('Batch'[Review day])",
+            "isHidden": true
+          },
+          {
+            "name": "Selected snapshot",
+            "expression": "VAR DayToRead = [Selected review day]\nRETURN LOOKUPVALUE('Batch'[Published day], 'Batch'[Review day], DayToRead)",
+            "isHidden": true
+          },
+          {
+            "name": "Refresh status",
+            "expression": "VAR DayToRead = [Selected review day]\nVAR State = LOOKUPVALUE('Batch'[State], 'Batch'[Review day], DayToRead)\nRETURN SWITCH(State, \"COMPLETE\", \"Fresh\", \"STALE\", \"Stale | prior snapshot\", \"MISSING\", \"Missing | no published batch\", \"Set data folder and refresh\")"
+          },
+          {
+            "name": "Snapshot date",
+            "expression": "[Selected snapshot]"
+          },
+          {
+            "name": "Last complete load UTC",
+            "expression": "VAR DayToRead = [Selected review day]\nRETURN LOOKUPVALUE('Batch'[Published UTC], 'Batch'[Review day], DayToRead)"
+          }
+        ]
+      },
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Snapshot key",
+            "dataType": "string",
+            "sourceColumn": "trading_date",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Store key",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Store label",
+            "dataType": "string",
+            "sourceColumn": "display_name",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Event count",
+            "dataType": "int64",
+            "sourceColumn": "event_count",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Gross cents",
+            "dataType": "int64",
+            "sourceColumn": "gross_cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Refund cents",
+            "dataType": "int64",
+            "sourceColumn": "refund_cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Net cents",
+            "dataType": "int64",
+            "sourceColumn": "net_cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Folder = Text.TrimEnd(Text.Trim(DemoDataFolder), {\"/\", \"\\\"}),",
+                "    Source = if Folder = \"\" then #table({\"trading_date\", \"store_id\", \"display_name\", \"event_count\", \"gross_cents\", \"refund_cents\", \"net_cents\"}, {}) else",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(Folder & \"/daily-sales.csv\"),",
+                "            [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"trading_date\", type text}, {\"store_id\", type text}, {\"display_name\", type text}, {\"event_count\", Int64.Type}, {\"gross_cents\", Int64.Type}, {\"refund_cents\", Int64.Type}, {\"net_cents\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross sales",
+            "expression": "VAR Snapshot = [Selected snapshot]\nRETURN IF(NOT ISBLANK(Snapshot) && Snapshot <> \"\",\n    CALCULATE(DIVIDE(SUM('Sales'[Gross cents]), 100), 'Sales'[Snapshot key] = Snapshot))",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Refunds",
+            "expression": "VAR Snapshot = [Selected snapshot]\nRETURN IF(NOT ISBLANK(Snapshot) && Snapshot <> \"\",\n    CALCULATE(DIVIDE(SUM('Sales'[Refund cents]), 100), 'Sales'[Snapshot key] = Snapshot))",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Net sales",
+            "expression": "VAR Snapshot = [Selected snapshot]\nRETURN IF(NOT ISBLANK(Snapshot) && Snapshot <> \"\",\n    CALCULATE(DIVIDE(SUM('Sales'[Net cents]), 100), 'Sales'[Snapshot key] = Snapshot))",
+            "formatString": "#,0.00;-#,0.00;0.00"
+          },
+          {
+            "name": "Posted events",
+            "expression": "VAR Snapshot = [Selected snapshot]\nRETURN IF(NOT ISBLANK(Snapshot) && Snapshot <> \"\",\n    CALCULATE(SUM('Sales'[Event count]), 'Sales'[Snapshot key] = Snapshot))",
+            "formatString": "#,0;(#,0);0"
+          }
+        ]
+      },
+      {
+        "name": "Store",
+        "columns": [
+          {
+            "name": "Store ID",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Store name",
+            "dataType": "string",
+            "sourceColumn": "display_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Store",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Keys = Table.SelectColumns(Sales, {\"store_id\", \"display_name\"})",
+                "in",
+                "    Table.Distinct(Keys)"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "b9dbb13b-bc0c-5dee-991b-4ee6be8a2a04",
+        "fromTable": "Sales",
+        "fromColumn": "Store key",
+        "toTable": "Store",
+        "toColumn": "Store ID"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DemoDataFolder",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = false]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DemoDataFolder\", \"Batch\", \"Sales\", \"Store\"]"
+      }
+    ]
+  }
+}

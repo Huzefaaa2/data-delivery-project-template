@@ -1,0 +1,5 @@
+trading_date,store_id,display_name,event_count,gross_cents,refund_cents,net_cents
+2026-11-21,A,North store,2,10000,2000,8000
+2026-11-21,B,South store,1,0,500,-500
+2026-11-23,A,North store,2,10000,2000,8000
+2026-11-23,B,South store,1,0,500,-500
