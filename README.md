@@ -6,6 +6,8 @@ A sales manager needs yesterday’s net sales by store for an 08:00 UTC call. Th
 
 [Open the GitHub Project](https://github.com/users/Huzefaaa2/projects/3) · [Open the roadmap](https://github.com/users/Huzefaaa2/projects/3/views/4) · [Read the team playbook](docs/project-playbook.md) · [Read the solution design](docs/daily-sales-design.md)
 
+[Explore the SQL walkthrough](sql/README.md) to trace a corrected refund into daily net sales and compare the result with Finance totals. Each SQL folder has its own guide.
+
 ## Follow one delivery thread
 
 | Work item | What to look for |
